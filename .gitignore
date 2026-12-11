@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local SQLite databases (generated via lg_db/lg_init.py)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Scratch / backup files
+*_2.*
+*_3.*
+*.bak
+*.tmp
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

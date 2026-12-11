@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LENGUAYUDA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f4e5f'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='white' font-family='sans-serif'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/ui/index_styles.css?v=2" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="lang-switcher">
+        <button
+          id="langSwitcherBtn"
+          class="btn-secondary lang-trigger"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="langDropdown"
+          title="Target language (German)"
+        >
+          <svg class="flag-icon" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+            <rect width="24" height="5.33" y="0" fill="#18181b" />
+            <rect width="24" height="5.34" y="5.33" fill="#dd0000" />
+            <rect width="24" height="5.33" y="10.67" fill="#ffce00" />
+          </svg>
+          <span>DE</span>
+        </button>
+        <div id="langDropdown" class="lang-dropdown" role="listbox" aria-label="Target languages">
+          <button type="button" class="lang-option is-current" role="option" aria-selected="true" data-lang="DE">
+            <svg class="flag-icon" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+              <rect width="24" height="5.33" y="0" fill="#18181b" />
+              <rect width="24" height="5.34" y="5.33" fill="#dd0000" />
+              <rect width="24" height="5.33" y="10.67" fill="#ffce00" />
+            </svg>
+            <span>DE</span>
+            <small class="lang-note">Active</small>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="site-title">LENGUAYUDA</h1>
+      <p class="site-tagline">Context is the best helper.</p>
+    </header>
+
+    <section class="card">
+      <h2>Practice &amp; Evaluation</h2>
+      <label class="field-label" for="syllabusSelect">Unlocked Unit</label>
+      <select id="syllabusSelect">
+        <option value="SYL-DE-A1-01">SYL-DE-A1-01 — Present Tense &amp; Verb-Second (V2)</option>
+      </select>
+
+      <div class="exercise-header">
+        <div>
+          <span id="promptKindBadge" class="meta">Word + Article</span>
+          <p id="sentenceTarget" class="exercise-sentence">the book (with definite article)</p>
+          <p id="exerciseSub" class="exercise-sub">Translate this German noun with its definite article (der / die / das).</p>
+        </div>
+        <div class="header-right-controls">
+          <div class="cefr-toggle-group" role="group" aria-label="CEFR Level">
+            <button id="levelA1Btn" class="level-btn is-active" type="button" aria-pressed="true">A1</button>
+            <button id="levelA2Btn" class="level-btn" type="button" aria-pressed="false" disabled title="Unlocks at A1-99">A2</button>
+          </div>
+          <button id="contextHelperBtn" class="btn-secondary" type="button">
+            Context Helper
+          </button>
+        </div>
+      </div>
+
+      <div id="contextHelperPanel" class="context-panel">
+        <div class="context-row">
+          <span class="context-label">Natural Sentences:</span>
+          Tagalog: <em>Nagbabasa ako ng libro ngayon.</em> · English: <em>I am reading a book today.</em>
+        </div>
+
+        <div class="context-row">
+          <span class="context-label">Word-for-Word German-Aligned Order (Jumbled Bridge):</span>
+          <div class="bridge-grid">
+            <div class="bridge-line">
+              <strong>English-to-German slot order:</strong> [1: I] + [2: read] + [3: today] + [4: a book]
+            </div>
+            <div class="bridge-line">
+              <strong>Tagalog-to-German slot order:</strong> [1: Ako] + [2: nagbabasa] + [3: ngayon] + [4: ng libro]
+            </div>
+          </div>
+        </div>
+
+        <div class="context-row">
+          <span class="context-label">German Cases &amp; Cross-Language Alignment:</span>
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>German Case</th>
+                <th>Role in Sentence</th>
+                <th>Tagalog Alignment</th>
+                <th>English Alignment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nominativ</strong> (Subject)</td>
+                <td><em>ich</em> (doer of action)</td>
+                <td><strong>ang</strong>-marked topic (<em>ako</em>)</td>
+                <td>Subject pronoun (<em>I</em>, not <em>me</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>Akkusativ</strong> (Direct Object)</td>
+                <td><em>ein Buch</em> (receiver of action)</td>
+                <td><strong>ng</strong>-marked object (<em>ng libro</em>)</td>
+                <td>Object position (<em>a book</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="context-row meta">
+          <strong>Syntax &amp; Spelling Notes:</strong> German puts the conjugated verb strictly in position 2 (V2) without a progressive auxiliary (no "am"), and places time (<em>heute</em>) before the direct object (<em>ein Buch</em>). Keyboard approximations (<code>ae, oe, ue, ss</code>) are accepted, while <code>besser</code> keeps <code>ss</code> after a short vowel (never <code>beßer</code>).
+        </div>
+      </div>
+
+      <label class="field-label" for="userResponse">Your Response (German)</label>
+      <textarea id="userResponse" placeholder="Type your German translation here..."></textarea>
+
+      <div class="diacritic-bar">
+        <span class="diacritic-hint">Insert character (or type ae / oe / ue / ss):</span>
+        <button type="button" class="char-btn" data-char="ä">ä</button>
+        <button type="button" class="char-btn" data-char="ö">ö</button>
+        <button type="button" class="char-btn" data-char="ü">ü</button>
+        <button type="button" class="char-btn" data-char="ß">ß</button>
+        <button type="button" class="char-btn" data-char="Ä">Ä</button>
+        <button type="button" class="char-btn" data-char="Ö">Ö</button>
+        <button type="button" class="char-btn" data-char="Ü">Ü</button>
+      </div>
+
+      <div class="controls">
+        <label class="toggle-row" for="slowPace">
+          <input type="checkbox" id="slowPace" checked />
+          <span>
+            <strong>Supportive pacing</strong>
+            <span class="toggle-help">Uses the educational psychologist profile for gentle, low-cognitive-load feedback.</span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="dyslexiaSpacing">
+          <input type="checkbox" id="dyslexiaSpacing" />
+          <span>
+            <strong>Dyslexia spacing</strong>
+            <span class="toggle-help">Increases letter, word, and line spacing to make reading and writing easier on the eyes.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="evalBtn" type="button" disabled>Submit</button>
+        <button id="nextBtn" type="button" disabled>Next</button>
+        <button id="stopBtn" class="btn-secondary" type="button" disabled>Stop</button>
+        <button id="viewErrorsBtn" class="btn-secondary" type="button" disabled>View Your Errors</button>
+        <button id="proficiencyBtn" class="btn-secondary" type="button">View Your Proficiency Approximation</button>
+      </div>
+
+      <div id="errorsPanel" class="errors-panel">
+        <h3 style="margin: 0; font-size: 0.98rem;">Your Logged Errors</h3>
+        <div id="errorLogList" class="log-list">
+          <div class="meta">No error logs loaded yet.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="evalToast" class="toast-banner" role="status" aria-live="polite">
+    <svg class="donut-svg" viewBox="0 0 32 32" aria-hidden="true">
+      <circle class="donut-track" cx="16" cy="16" r="12" />
+      <circle id="donutFill" class="donut-fill" cx="16" cy="16" r="12" />
+    </svg>
+    <div>
+      <div id="toastLabel">Checking grammar...</div>
+      <div id="stopwatchLabel" class="stopwatch-time">0.0s</div>
+    </div>
+  </div>
+
+  <dialog id="correctDialog" class="app-dialog">
+    <div class="dialog-body">
+      <h3 class="dialog-title">Correct</h3>
+      <div id="correctFeedback" class="verdict-banner verdict-correct">
+        Nice work. Your German sentence fits this unit.
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="closeCorrectBtn">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="stopConfirmDialog" class="app-dialog">
+    <div class="dialog-body">
+      <h3 class="dialog-title">Pause Session</h3>
+      <p style="margin: 0 0 18px; font-size: 1rem;">
+        Are you sure you want to stop for now?
+      </p>
+      <div class="dialog-footer" style="gap: 10px;">
+        <button type="button" class="btn-secondary" id="stopNoBtn">No</button>
+        <button type="button" id="stopYesBtn">Yes</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="incorrectDialog" class="app-dialog">
+    <div class="dialog-body">
+      <h3 class="dialog-title">Incorrect</h3>
+      <div id="incorrectFeedback" class="verdict-banner verdict-incorrect">
+        Not quite yet. Let's check the structure.
+      </div>
+
+      <button type="button" id="showWrongLink" class="link-trigger">Show me what's wrong</button>
+
+      <div id="wrongExplainerBox" class="explainer-box">
+        <div id="wrongExplainerText"></div>
+        <div id="curveNoteText" class="curve-note"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" id="closeIncorrectBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="proficiencyDialog" class="app-dialog">
+    <div class="dialog-body">
+      <h3 class="dialog-title">Proficiency Approximation</h3>
+      <p class="dialog-explainer">
+        Lenguayuda is a study and context helper, not an official certifying examination. Formal CEFR certification can only be granted by accredited language testing bodies.
+      </p>
+
+      <div class="prof-metrics">
+        <div class="metric-box">
+          <div class="metric-label">Target Proficiency Level</div>
+          <div id="targetProfValue" class="metric-value">German · A1</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Current Proficiency Approximation</div>
+          <div id="currentProfValue" class="metric-value">A1-00 (A1.1)</div>
+        </div>
+      </div>
+
+      <p class="dialog-explainer">
+        <strong>How CEFR sub-bands map here:</strong> Each CEFR tier is split into two halves. For example, <strong>A1.1</strong> corresponds to scores <strong>A1-00 through A1-49</strong>, and <strong>A1.2</strong> corresponds to scores <strong>A1-50 through A1-99</strong>.
+      </p>
+
+      <div class="dialog-footer">
+        <button type="button" id="closeProfBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="nonGermanDialog" class="app-dialog">
+    <div class="dialog-body">
+      <h3 class="dialog-title">Language Check</h3>
+      <p id="nonGermanMessage" style="margin: 0 0 18px; font-size: 1rem; font-weight: 500;">
+        You are learning German, not a different language.
+      </p>
+      <div class="dialog-footer">
+        <button type="button" id="closeNonGermanBtn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/ui/index_main.js?v=4"></script>
+</body>
+</html>
